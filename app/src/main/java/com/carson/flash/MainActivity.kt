@@ -297,7 +297,7 @@ private fun MainLightView(
                     if (torchOn && mode == LightMode.LED) Accent.copy(alpha = 0.6f) else PanelRaised,
                     CircleShape
                 )
-                .clickable { onToggle() },
+                .clickable(enabled = mode == LightMode.SCREEN || torchAvailable) { onToggle() },
             contentAlignment = Alignment.Center
         ) {
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
@@ -339,13 +339,13 @@ private fun MainLightView(
                             Text("LED brightness", color = TextPrimary, fontWeight = FontWeight.SemiBold)
                             Text(
                                 if (maxTorchLevel > 1) {
-                                    "Hardware level \${torchLevel.toInt()} / $maxTorchLevel"
+                                    "Hardware level ${torchLevel.toInt()} / $maxTorchLevel"
                                 } else "On/off control on this device",
                                 color = TextMuted, fontSize = 12.sp
                             )
                         }
                         Text(
-                            if (maxTorchLevel > 1) "\${(torchLevel / maxTorchLevel * 100).toInt()}%" else "100%",
+                            if (maxTorchLevel > 1) "${(torchLevel / maxTorchLevel * 100).toInt()}%" else "100%",
                             color = Accent, fontWeight = FontWeight.Bold
                         )
                     }
