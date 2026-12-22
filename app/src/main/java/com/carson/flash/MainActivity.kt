@@ -50,7 +50,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.clip
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
@@ -151,7 +151,7 @@ private fun CarsonFlashApp(onScreenLightChanged: (Boolean) -> Unit) {
         }
         try {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && maxTorchLevel > 1) {
-                cameraManager.setTorchStrengthLevel(id, level.coerceIn(1, maxTorchLevel))
+                cameraManager.turnOnTorchWithStrengthLevel(id, level.coerceIn(1, maxTorchLevel))
             } else {
                 cameraManager.setTorchMode(id, true)
             }
