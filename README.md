@@ -23,6 +23,14 @@ A premium Android flashlight app built with Kotlin and Jetpack Compose.
 
 A physical device with a camera flash is required for LED flashlight testing. Screen-light mode works without a camera flash.
 
+## Continuous integration and preview releases
+
+- Pushes to `main` and pull requests targeting `main` build a debug APK.
+- You can also start a build manually from the repository's Actions tab using **Android build**.
+- Successful builds upload a `CarsonFlash-debug` artifact for 14 days.
+- Pushing a version tag such as `v1.0.0` builds the APK and publishes a GitHub **prerelease** with the APK attached.
+- The attached APK is signed with Android's debug key for testing. It is not a production-signed release.
+
 ## Permissions
 
 CarsonFlash requests the Android `CAMERA` permission because Android requires it for camera torch control. The app does not capture photos or record video.
