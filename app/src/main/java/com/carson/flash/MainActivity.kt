@@ -2,6 +2,7 @@ package com.carson.flash
 
 import android.Manifest
 import android.content.pm.PackageManager
+import android.os.Build
 import android.hardware.camera2.CameraAccessException
 import android.hardware.camera2.CameraCharacteristics
 import android.hardware.camera2.CameraManager
@@ -73,15 +74,20 @@ private enum class LightMode { LED, SCREEN }
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        val notificationPermissionLauncher = registerForActivityResult(
+            ActivityResultContracts.RequestPermission()
+        ) {
+            launchFloatingSpotlightIfAllowed()
+        }
         setContent {
             CarsonFlashApp(
                 onFloatingSpotlight = {
-                    if (Settings.canDrawOverlays(this)) {
-                        startService(Intent(this, FloatingSpotlightService::class.java))
+                    if (Build.VERSION.SDK_INT >= 33 &&
+                        checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
+                    ) {
+                        notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
                     } else {
-                        startActivity(
-                            Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:$packageName"))
-                        )
+                        launchFloatingSpotlightIfAllowed()
                     }
                 },
                 onScreenLightChanged = { enabled ->
@@ -93,6 +99,21 @@ class MainActivity : ComponentActivity() {
                         }
                     }
                 }
+            )
+        }
+    }
+
+    private fun launchFloatingSpotlightIfAllowed() {
+        if (Settings.canDrawOverlays(this)) {
+            val intent = Intent(this, FloatingSpotlightService::class.java)
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                startForegroundService(intent)
+            } else {
+                startService(intent)
+            }
+        } else {
+            startActivity(
+                Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:$packageName"))
             )
         }
     }
