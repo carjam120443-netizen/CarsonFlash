@@ -7,6 +7,9 @@ import android.hardware.camera2.CameraCharacteristics
 import android.hardware.camera2.CameraManager
 import android.os.Build
 import android.os.Bundle
+import android.content.Intent
+import android.net.Uri
+import android.provider.Settings
 import android.view.WindowManager
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -72,6 +75,15 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         setContent {
             CarsonFlashApp(
+                onFloatingSpotlight = {
+                    if (Settings.canDrawOverlays(this)) {
+                        startService(Intent(this, FloatingSpotlightService::class.java))
+                    } else {
+                        startActivity(
+                            Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:$packageName"))
+                        )
+                    }
+                },
                 onScreenLightChanged = { enabled ->
                     window.attributes = window.attributes.apply {
                         screenBrightness = if (enabled) {
@@ -87,7 +99,10 @@ class MainActivity : ComponentActivity() {
 }
 
 @Composable
-private fun CarsonFlashApp(onScreenLightChanged: (Boolean) -> Unit) {
+private fun CarsonFlashApp(
+    onFloatingSpotlight: () -> Unit,
+    onScreenLightChanged: (Boolean) -> Unit
+) {
     val context = LocalContext.current
     val cameraManager = remember { context.getSystemService(CameraManager::class.java) }
 
@@ -231,7 +246,8 @@ private fun CarsonFlashApp(onScreenLightChanged: (Boolean) -> Unit) {
                         torchLevel = value
                         if (torchOn && maxTorchLevel > 1) turnTorchOn(value.toInt())
                     },
-                    onScreenColorSelected = { selectedScreenColor = it }
+                    onScreenColorSelected = { selectedScreenColor = it },
+                    onFloatingSpotlight = onFloatingSpotlight
                 )
             }
         }
@@ -251,7 +267,8 @@ private fun MainLightView(
     onModeSelected: (LightMode) -> Unit,
     onToggle: () -> Unit,
     onTorchLevelChanged: (Float) -> Unit,
-    onScreenColorSelected: (Int) -> Unit
+    onScreenColorSelected: (Int) -> Unit,
+    onFloatingSpotlight: () -> Unit
 ) {
     Column(
         modifier = Modifier.fillMaxSize().background(Background).padding(horizontal = 24.dp, vertical = 22.dp),
@@ -372,6 +389,15 @@ private fun MainLightView(
                     ColorChoices(colorNames, selectedColor, onScreenColorSelected)
                 }
             }
+        }
+
+        Button(
+            onClick = onFloatingSpotlight,
+            modifier = Modifier.fillMaxWidth(),
+            colors = ButtonDefaults.buttonColors(containerColor = PanelRaised, contentColor = Accent),
+            shape = RoundedCornerShape(16.dp)
+        ) {
+            Text("Launch floating spotlight", modifier = Modifier.padding(vertical = 5.dp), fontWeight = FontWeight.SemiBold)
         }
 
         Spacer(modifier = Modifier.height(14.dp))
