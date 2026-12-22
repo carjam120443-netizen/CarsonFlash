@@ -1,0 +1,97 @@
+Carson Public License (CPL) 3.0
+Draft Version 0.3
+
+Copyright (c) 2026 Carson Poole
+
+1. DEFINITIONS
+
+"You" means any individual, organization, or entity that uses, downloads,
+modifies, or distributes Software under this License.
+
+"Creator" means the original author or copyright holder of the Software.
+
+"Software" means a program, application, tool, or other software distributed
+under this License.
+"Redistribution" means sharing, publishing, or distributing Software
+originally created by another person.
+
+2. PERMISSIONS
+
+Subject to the conditions of this License, you may:
+
+a. Create and publish original Software under this License.
+
+b. Republish Software created by another Creator under this same License,
+   provided that you give proper credit to the original Creator and preserve
+   the applicable copyright and license notices.
+
+c. Download and use Software distributed under this License free of charge
+   or at the price specified by its Creator.
+
+d. Distribute Software commercially or non-commercially, subject to this
+   License, including the pricing condition in Section 3.
+
+3. RESTRICTIONS
+
+You may not:
+
+a. Claim that Software was originally created by you when it was not.
+
+b. Remove or intentionally misrepresent the original Creator's copyright,
+   authorship, or license notices.
+
+c. Provide a README file or project description that deliberately describes
+   an unrelated project or materially misrepresents the Software.
+
+d. Present another Creator's original Software as your own original work.
+
+e. Redistribute Software for a price different from the price specified by
+   its Creator. If the Creator has not specified a price, the Software must
+   be redistributed free of charge.
+
+4. COPYRIGHT REQUIREMENTS
+
+Copyright notices for Software distributed under this License must use a
+copyright year from 2000 through 2029, inclusive.
+
+You must preserve the original copyright notices when redistributing
+Software. Additional contributors may include their own copyright notices
+for their contributions, provided the notices use a year within the range
+specified above.
+
+5. DOCUMENTATION
+
+A README file or project description is not required.
+
+If a README file or project description is provided, it must accurately
+describe the Software to which it belongs. It must not deliberately describe
+unrelated Software or mislead users about the project's purpose or
+functionality.
+
+6. CREATOR RIGHTS
+
+The original Creator retains ownership of their Software and copyright.
+
+Using, downloading, modifying, or redistributing Software under this License
+does not transfer ownership of the original Software to you.
+
+7. DISCLAIMER
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+CREATOR OR COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT, OR OTHERWISE, ARISING
+FROM, OUT OF, OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+DEALINGS IN THE SOFTWARE, TO THE EXTENT PERMITTED BY APPLICABLE LAW.
+
+8. ACCEPTANCE
+
+By using, modifying, or distributing Software under this License, you agree
+to follow its applicable terms. If you do not agree to these terms, you may
+not distribute the Software under this License.
+
+END OF TERMS AND CONDITIONS
+
+This is a custom license draft and has not been reviewed by a lawyer or
+approved by the Open Source Initiative.
