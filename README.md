@@ -2,6 +2,10 @@
 
 A premium Android flashlight app built with Kotlin and Jetpack Compose.
 
+<p align="center">
+  <img src="assets/carsonflash-icon.webp" alt="CarsonFlash app icon" width="180">
+</p>
+
 ## Features
 
 - Rear camera LED flashlight control.
@@ -28,7 +32,6 @@ A physical device with a camera flash is required for LED flashlight testing. Sc
 - Pushes to `main` and pull requests targeting `main` build a debug APK.
 - You can also start a build manually from the repository's Actions tab using **Android build**.
 - Successful builds upload a `CarsonFlash-debug` artifact for 14 days.
-- Pushing a version tag such as `v1.0.0` builds the APK and publishes a GitHub **prerelease** with the APK attached.
 - The attached APK is signed with Android's debug key for testing. It is not a production-signed release.
 
 ## Permissions
