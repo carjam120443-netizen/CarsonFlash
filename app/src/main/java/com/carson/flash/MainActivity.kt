@@ -211,7 +211,10 @@ private fun CarsonFlashApp(onScreenLightChanged: (Boolean) -> Unit) {
                     status = status,
                     selectedColor = selectedScreenColor,
                     colorNames = screenColorNames,
-                    onModeSelected = { mode = it },
+                    onModeSelected = { nextMode ->
+                        if (nextMode == LightMode.SCREEN && torchOn) turnTorchOff()
+                        mode = nextMode
+                    },
                     onToggle = {
                         if (mode == LightMode.SCREEN) {
                             screenLightOn = true
