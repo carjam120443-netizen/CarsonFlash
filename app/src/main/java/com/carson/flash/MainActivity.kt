@@ -31,7 +31,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Bolt
 import androidx.compose.material.icons.rounded.FlashlightOn
 import androidx.compose.material.icons.rounded.LightMode
-import androidx.compose.material.icons.rounded.Tune
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
@@ -264,8 +263,8 @@ private fun MainLightView(
                 Text("Flash", color = TextPrimary, fontSize = 29.sp, fontWeight = FontWeight.Bold)
             }
             Spacer(modifier = Modifier.weight(1f))
-            Box(modifier = Modifier.clip(CircleShape).background(Panel).padding(12.dp)) {
-                androidx.compose.material3.Icon(Icons.Rounded.Tune, contentDescription = "Settings", tint = TextMuted)
+            Box(modifier = Modifier.clip(RoundedCornerShape(12.dp)).background(Panel).padding(horizontal = 12.dp, vertical = 8.dp)) {
+                Text("V1.0", color = TextMuted, fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
             }
         }
 
