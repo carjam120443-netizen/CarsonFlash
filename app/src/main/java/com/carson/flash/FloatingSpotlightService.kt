@@ -1,6 +1,12 @@
 package com.carson.flash
 
 import android.app.Service
+import android.app.Notification
+import android.app.NotificationChannel
+import android.app.NotificationManager
+import android.app.PendingIntent
+import android.content.pm.ServiceInfo
+import android.graphics.BitmapFactory
 import android.content.Intent
 import android.graphics.Canvas
 import android.graphics.Color
@@ -40,6 +46,7 @@ class FloatingSpotlightService : Service() {
         }
         if (spotlightView != null) return START_NOT_STICKY
 
+        startForegroundCompat()
         windowManager = getSystemService(WINDOW_SERVICE) as WindowManager
         val view = SpotlightView(this)
         val params = WindowManager.LayoutParams(
@@ -94,6 +101,61 @@ class FloatingSpotlightService : Service() {
         } catch (_: Exception) {
             stopSelf()
             START_NOT_STICKY
+        }
+    }
+
+    private fun startForegroundCompat() {
+        val manager = getSystemService(NotificationManager::class.java)
+        val channel = NotificationChannel(
+            CHANNEL_ID,
+            "Floating spotlight",
+            NotificationManager.IMPORTANCE_LOW
+        ).apply {
+            description = "Controls the CarsonFlash floating spotlight"
+            setShowBadge(false)
+        }
+        manager.createNotificationChannel(channel)
+
+        val openAppIntent = Intent(this, MainActivity::class.java).apply {
+            flags = Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_CLEAR_TOP
+        }
+        val openAppPendingIntent = PendingIntent.getActivity(
+            this, 100, openAppIntent,
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+        )
+        val stopIntent = Intent(this, FloatingSpotlightService::class.java).apply {
+            action = ACTION_STOP
+        }
+        val stopPendingIntent = PendingIntent.getService(
+            this, 101, stopIntent,
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+        )
+        val largeIcon = BitmapFactory.decodeResource(resources, R.mipmap.ic_launcher)
+        val notification = Notification.Builder(this, CHANNEL_ID)
+            .setSmallIcon(R.drawable.ic_stat_carsonflash)
+            .setLargeIcon(largeIcon)
+            .setContentTitle("CarsonFlash")
+            .setContentText("Floating spotlight is active")
+            .setContentIntent(openAppPendingIntent)
+            .setOngoing(true)
+            .setOnlyAlertOnce(true)
+            .addAction(
+                Notification.Action.Builder(
+                    android.R.drawable.ic_menu_close_clear_cancel,
+                    "Stop spotlight",
+                    stopPendingIntent
+                ).build()
+            )
+            .build()
+
+        if (android.os.Build.VERSION.SDK_INT >= 34) {
+            startForeground(
+                NOTIFICATION_ID,
+                notification,
+                ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE
+            )
+        } else {
+            startForeground(NOTIFICATION_ID, notification)
         }
     }
 
@@ -184,5 +246,7 @@ class FloatingSpotlightService : Service() {
 
     companion object {
         const val ACTION_STOP = "com.carson.flash.action.STOP_FLOATING_SPOTLIGHT"
+        private const val CHANNEL_ID = "carsonflash_floating_spotlight"
+        private const val NOTIFICATION_ID = 4101
     }
 }
