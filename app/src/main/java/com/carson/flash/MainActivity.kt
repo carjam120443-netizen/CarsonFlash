@@ -2,7 +2,6 @@ package com.carson.flash
 
 import android.Manifest
 import android.content.pm.PackageManager
-import android.os.Build
 import android.hardware.camera2.CameraAccessException
 import android.hardware.camera2.CameraCharacteristics
 import android.hardware.camera2.CameraManager
