@@ -11,6 +11,7 @@ A premium Android flashlight app built with Kotlin and Jetpack Compose.
 - Rear camera LED flashlight control.
 - Hardware brightness adjustment on supported Android 13+ devices.
 - Screen-light mode with cool, warm, ice, and soft color tones.
+- Draggable floating spotlight overlay that can sit above other apps. This is a visual screen effect, not a movable physical LED beam.
 - Premium dark interface designed for phones.
 
 ## Requirements
