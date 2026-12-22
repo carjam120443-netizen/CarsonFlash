@@ -66,7 +66,7 @@ jobs:
           retention-days: 14
 
   publish-release:
-    name: Publish CarsonFlash v1.0.0
+    name: Publish CarsonFlash v1.0.1
     if: github.ref == 'refs/heads/main'
     needs: assemble
     runs-on: ubuntu-latest
@@ -82,10 +82,10 @@ jobs:
       - name: Publish GitHub release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0.0
-          name: CarsonFlash v1.0.0
+          tag_name: v1.0.1
+          name: CarsonFlash v1.0.1
           body: |
-            # CarsonFlash v1.0.0
+            # CarsonFlash v1.0.1
 
             First public test release of CarsonFlash.
 
