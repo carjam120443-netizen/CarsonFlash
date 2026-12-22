@@ -65,9 +65,9 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
-  publish-preview:
-    name: Publish GitHub preview release
-    if: startsWith(github.ref, 'refs/tags/v')
+  publish-release:
+    name: Publish CarsonFlash v1.0.0
+    if: github.ref == 'refs/heads/main'
     needs: assemble
     runs-on: ubuntu-latest
     permissions:
@@ -79,15 +79,24 @@ jobs:
           name: CarsonFlash-debug
           path: release-assets
 
-      - name: Publish preview release
+      - name: Publish GitHub release
         uses: softprops/action-gh-release@v2
         with:
-          name: CarsonFlash ${{ github.ref_name }} (Preview)
+          tag_name: v1.0.0
+          name: CarsonFlash v1.0.0
           body: |
-            Automated CarsonFlash preview build.
+            # CarsonFlash v1.0.0
 
-            - APK is debug-key signed for installation and testing.
-            - This is a preview build, not a production-signed release.
-            - Source code is distributed under the Carson Public License (CPL) 3.0 Draft Version 0.3.
-          prerelease: true
+            First public test release of CarsonFlash.
+
+            ## Installation
+            Download `CarsonFlash-debug.apk` below and install it on an Android device.
+
+            ## Notes
+            - This APK is debug-key signed for testing, not production-signed.
+            - Requires Android 8.0 (API 26) or newer.
+            - Camera permission is used for flashlight control; the app does not capture photos or record video.
+            - Distributed under Carson Public License (CPL) 3.0 Draft Version 0.3.
+          prerelease: false
+          make_latest: true
           files: release-assets/CarsonFlash-debug.apk
